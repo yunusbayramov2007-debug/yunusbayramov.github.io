@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <!-- ====== Basic Meta ====== -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <title>Məxsusi Böyük Veb-Sayt — Yunus üçün</title>
+  <meta name="description" content="Tam funksional, responsive və aydın strukturlu nümunə veb-sayt — SEO, accessibility, contact form, portfolio, blog və daha çox.">
+  <meta name="author" content="Yunus">
+  <meta name="theme-color" content="#0b6cff">
+
+  <!-- ====== SEO & Social (Open Graph + Twitter) ====== -->
+  <meta property="og:title" content="Məxsusi Böyük Veb-Sayt — Yunus üçün">
+  <meta property="og:description" content="Tam funksional, responsive və aydın strukturlu nümunə veb-sayt — SEO, accessibility, contact form, portfolio, blog və daha çox.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Site+Preview">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- ====== Canonical, Robots, Favicon ====== -->
+  <link rel="canonical" href="https://example.com/">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+
+  <!-- ====== JSON-LD Structured Data (Organization + WebSite + BreadcrumbList) ====== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Yunus Demo Agency",
+        "url": "https://example.com/",
+        "logo": "https://via.placeholder.com/400x100.png?text=Logo",
+        "sameAs": [
+          "https://twitter.com/example",
+          "https://github.com/example"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "url": "https://example.com/",
+        "name": "Yunus Demo Agency",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://example.com/?s={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- ====== Styles (internal for single-file demo) ====== -->
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa6c1;
+      --accent: #0b6cff;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 12px;
+      --max-w: 1200px;
+      --gap: 1.25rem;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071026 0%, #071729 60%);
+      font-size:16px;
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .container{
+      max-width:var(--max-w);
+      margin:0 auto;
+      padding:2rem;
+    }
+    /* ====== Header / Nav ====== */
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(7,10,20,0.55), rgba(7,10,20,0.35));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 6px 18px rgba(2,6,23,0.5);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:var(--max-w);margin:0 auto;padding:0.9rem 1rem}
+    .brand{display:flex;gap:.75rem;align-items:center;font-weight:700}
+    .brand-logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#00e0a8);display:flex;align-items:center;justify-content:center;font-size:20px}
+    nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:0.4rem 0.6rem;border-radius:8px}
+    nav a:hover{color:var(--accent);background:rgba(255,255,255,0.02)}
+    .cta{padding:.5rem .9rem;border-radius:10px;background:linear-gradient(90deg,var(--accent),#00bfff);color:#041229;font-weight:600;text-decoration:none}
+    /* ====== Mobile nav ====== */
+    .hamburger{display:none;background:none;border:0;color:inherit;font-size:1.4rem}
+    @media (max-width:900px){
+      nav ul{display:none}
+      .hamburger{display:inline-flex}
+      .mobile-menu{display:none}
+      .mobile-menu.open{display:block;padding:1rem;background:linear-gradient(180deg,rgba(8,10,20,0.95),rgba(8,10,20,0.98));border-top:1px solid rgba(255,255,255,0.03)}
+      .mobile-menu a{display:block;padding:.6rem 0;color:var(--muted)}
+    }
+
+    /* ====== Hero ====== */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:clamp(1rem,3vw,2rem);align-items:center;padding:3.5rem 0}
+    .title{font-size:clamp(1.6rem,3.8vw,2.6rem);line-height:1.05;margin:0 0 .6rem}
+    .lead{color:var(--muted);margin:0 0 1.25rem}
+    .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+    .feature-card{background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.02)}
+    .stats{display:flex;gap:1rem;flex-wrap:wrap}
+    .stat{flex:1;min-width:110px}
+    .stat .num{font-size:1.45rem;font-weight:700;color:var(--accent)}
+    .visual-card img{max-width:100%;border-radius:10px;display:block}
+
+    /* ====== Sections ====== */
+    section{padding:2.25rem 0}
+    h2.section-title{margin:0 0 1rem;font-size:1.25rem}
+    p.muted{color:var(--muted)}
+
+    /* ====== Grid and cards ====== */
+    .grid{display:grid;gap:var(--gap)}
+    .cols-3{grid-template-columns:repeat(3,1fr)}
+    .cols-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:1.25rem; border-radius:12px; border:1px solid rgba(255,255,255,0.02)}
+    .icon{width:48px;height:48px;border-radius:10px;display:inline-grid;place-items:center;background:rgba(255,255,255,0.03);margin-right:.75rem}
+
+    /* ====== Portfolio gallery ====== */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+    .gallery img{width:100%;height:200px;object-fit:cover;border-radius:8px;display:block}
+
+    /* ====== Blog list ====== */
+    .post{display:flex;gap:1rem;align-items:flex-start}
+    .post img{width:150px;height:100px;object-fit:cover;border-radius:8px}
+
+    /* ====== Contact form ====== */
+    form .row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+    form label{font-size:.85rem;color:var(--muted);display:block;margin-bottom:.35rem}
+    input,textarea,select{width:100%;padding:.6rem;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.05);color:inherit}
+    textarea{min-height:120px;resize:vertical}
+    .form-note{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+
+    /* ====== Footer ====== */
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding:2rem 0;margin-top:2rem}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+    /* ====== Modal ====== */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:1rem;z-index:80}
+    .modal-backdrop.open{display:flex}
+    .modal{background:linear-gradient(180deg,#071022,#051124);padding:1.25rem;border-radius:12px;max-width:720px;width:100%;box-shadow:0 12px 45px rgba(2,6,23,0.7)}
+
+    /* ====== Small screens adjustments ====== */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr; padding:2rem 0}
+      .cols-3{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1fr}
+      form .row{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .gallery{grid-template-columns:1fr}
+    }
+
+    /* ====== Utility ====== */
+    .muted{color:var(--muted)}
+    .small{font-size:.85rem}
+    .kbd{background:rgba(255,255,255,0.03);padding:.15rem .4rem;border-radius:6px;font-weight:600}
+    a.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    a.skip-link:focus{left:1rem;top:1rem;width:auto;height:auto;padding:.5rem .75rem;background:#fff;color:#011;z-index:200}
+  </style>
+</head>
+<body>
+  <a href="#maincontent" class="skip-link">Skip to content</a>
+
+  <!-- ====== Header / Navigation ====== -->
+  <header role="banner" aria-label="Main header">
+    <div class="nav-inner">
+      <div class="brand" aria-hidden="false">
+        <div class="brand-logo" aria-hidden="true">Y</div>
+        <div>
+          <div style="font-size:.95rem">Yunus Demo Agency</div>
+          <div style="font-size:.75rem;color:var(--muted)">Design • Dev • Growth</div>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Primary navigation">
+        <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">☰</button>
+        <ul>
+          <li><a href="#home">Ana səhifə</a></li>
+          <li><a href="#services">Xidmətlər</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Əlaqə</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:.6rem;align-items:center">
+        <a class="small muted" href="#pricing">Qiymətlər</a>
+        <a class="cta" href="#contact">Pulsuz Konsultasiya</a>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="mobile-menu" hidden>
+      <div class="mobile-menu-inner container">
+        <a href="#home">Ana səhifə</a>
+        <a href="#services">Xidmətlər</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Əlaqə</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== Main content ====== -->
+  <main id="maincontent" tabindex="-1">
+    <div class="container">
+      <!-- ====== Hero ====== -->
+      <section id="home" class="hero" aria-labelledby="hero-heading">
+        <div>
+          <h1 id="hero-heading" class="title">Peşəkar veb-həllər — sürətli, gözəl və ölçüləndirilə bilən</h1>
+          <p class="lead muted">Biz məhsul-düşüncəli yanaşma ilə layihənizi bazarda fərqləndirən istifadəçi təcrübəsinə çeviririk. Dizayn, inkişaf və böyümə xidmətləri bir paketdə.</p>
+
+          <div class="hero-cta">
+            <a class="cta" href="#contact">Pulsuz konsultasiya</a>
+            <a class="small muted" href="#services">Xidmətləri kəşf et →</a>
+          </div>
+
+          <div style="margin-top:1.25rem" class="feature-card" aria-hidden="false">
+            <div class="stats">
+              <div class="stat">
+                <div class="num">120+</div>
+                <div class="muted small">Tamamlənmiş layihə</div>
+              </div>
+              <div class="stat">
+                <div class="num">8.9/10</div>
+                <div class="muted small">Ortalama müştəri reytingi</div>
+              </div>
+              <div class="stat">
+                <div class="num">7 ölkə</div>
+                <div class="muted small">Qlobal işlər</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="visual-card" aria-hidden="true">
+          <div class="feature-card">
+            <img data-src="https://via.placeholder.com/420x280.png?text=Project+Preview" alt="Layihə görünüşü" class="lazy" loading="lazy">
+            <p class="muted small" style="margin-top:.6rem">İş nümunəsi — interaktiv landing səhifə</p>
+            <div style="margin-top:.75rem;display:flex;gap:.5rem">
+              <button class="small" id="openModal">Ətraflı bax</button>
+              <a class="small muted" href="#portfolio">Bütün portfolio →</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ====== Services ====== -->
+      <section id="services" aria-labelledby="services-title">
+        <h2 id="services-title" class="section-title">Xidmətlərimiz</h2>
+        <p class="muted">Dizayndan inkişafa, performans optimizasiyasından məhsul strategiyasına qədər tam paket xidmət.</p>
+
+        <div class="grid cols-3" style="margin-top:1rem">
+          <div class="card" role="article" aria-labelledby="s1">
+            <div style="display:flex;align-items:center">
+              <div class="icon">⚡</div>
+              <div>
+                <h3 id="s1" style="margin:0">Web Development</h3>
+                <p class="muted small">Modern frontend (React/Vue) və stabil backend (Node/PHP/Python).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" role="article" aria-labelledby="s2">
+            <div style="display:flex;align-items:center">
+              <div class="icon">🎨</div>
+              <div>
+                <h3 id="s2" style="margin:0">UI/UX Design</h3>
+                <p class="muted small">Prototiplər, aksesbillik və məhsul dizaynı.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" role="article" aria-labelledby="s3">
+            <div style="display:flex;align-items:center">
+              <div class="icon">📈</div>
+              <div>
+                <h3 id="s3" style="margin:0">Growth & SEO</h3>
+                <p class="muted small">A/B test, SEO, analytics konfiqurasiyası və performans artımı.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== Portfolio ====== -->
+      <section id="portfolio" aria-labelledby="portfolio-title">
+        <h2 id="portfolio-title" class="section-title">Portfolio</h2>
+        <p class="muted">Seçilmiş layihələr — klikləyib ətraflı baxın.</p>
+
+        <div class="gallery" style="margin-top:1rem" aria-live="polite">
+          <!-- Lazy images use data-src for progressive loading via JS -->
+          <img data-src="https://via.placeholder.com/800x600.png?text=Project+1" alt="Layihə 1" class="lazy" loading="lazy">
+          <img data-src="https://via.placeholder.com/800x600.png?text=Project+2" alt="Layihə 2" class="lazy" loading="lazy">
+          <img data-src="https://via.placeholder.com/800x600.png?text=Project+3" alt="Layihə 3" class="lazy" loading="lazy">
+          <img data-src="https://via.placeholder.com/800x600.png?text=Project+4" alt="Layihə 4" class="lazy" loading="lazy">
+          <img data-src="https://via.placeholder.com/800x600.png?text=Project+5" alt="Layihə 5" class="lazy" loading="lazy">
+          <img data-src="https://via.placeholder.com/800x600.png?text=Project+6" alt="Layihə 6" class="lazy" loading="lazy">
+        </div>
+
+        <p class="muted small" style="margin-top:.75rem">Daha çox üçün <a href="#contact">bizimlə əlaqə</a> saxlayın.</p>
+      </section>
+
+      <!-- ====== Blog preview ====== -->
+      <section id="blog" aria-labelledby="blog-title">
+        <h2 id="blog-title" class="section-title">Son Blog Yazıları</h2>
+        <div style="margin-top:1rem;display:grid;gap:1rem">
+          <article class="card post" aria-labelledby="post1">
+            <img data-src="https://via.placeholder.com/300x200.png?text=Blog+1" alt="Blog 1" class="lazy">
+            <div>
+              <h3 id="post1" style="margin:0">Performansı necə 2x artırdıq</h3>
+              <p class="muted small">Case study: front-end optimizasiyası, lazy loading və caching ilə real nəticə.</p>
+              <div style="margin-top:.6rem"><a href="#" class="small">Davamını oxu →</a></div>
+            </div>
+          </article>
+
+          <article class="card post" aria-labelledby="post2">
+            <img data-src="https://via.placeholder.com/300x200.png?text=Blog+2" alt="Blog 2" class="lazy">
+            <div>
+              <h3 id="post2" style="margin:0">2025 üçün SEO strategiyaları</h3>
+              <p class="muted small">Praktiki addımlar və təkmilləşdirmələr.</p>
+              <div style="margin-top:.6rem"><a href="#" class="small">Davamını oxu →</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ====== Testimonials / FAQ ====== -->
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="section-title">Tez-tez verilən suallar</h2>
+        <div style="display:grid;gap:.75rem;margin-top:1rem">
+          <details class="card" open>
+            <summary><strong>Layihə adətən nə qədər vaxt alır?</strong></summary>
+            <p class="muted small">Kiçik saytlar 1–3 həftə, orta ölçülü layihələr 4–8 həftə, böyük məhsullar isə 2+ ay davam edə bilər — bu tələb və resurslara bağlıdır.</p>
+          </details>
+          <details class="card">
+            <summary><strong>Texnologiyalar hansılardır?</strong></summary>
+            <p class="muted small">React/Vue frontend, Node/Python/PHP backend, PostgreSQL/MySQL DB, Docker və cloud deployment (AWS/GCP/DO).</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ====== Contact ====== -->
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="section-title">Əlaqə</h2>
+        <p class="muted">Bir layihəni müzakirə etmək istəyirsiniz? Formu doldurun və ya birbaşa e-poçt göndərin: <a href="mailto:hello@example.com">hello@example.com</a></p>
+
+        <div style="margin-top:1rem;display:grid;gap:1rem">
+          <div class="card">
+            <!-- NOTE: For production, set action to your server endpoint that sends email or stores leads -->
+            <form id="contactForm" novalidate>
+              <div class="row">
+                <div>
+                  <label for="name">Ad, Soyad</label>
+                  <input id="name" name="name" type="text" required minlength="2" placeholder="Adınız">
+                </div>
+                <div>
+                  <label for="email">E-poçt</label>
+                  <input id="email" name="email" type="email" required placeholder="email@ornek.com">
+                </div>
+              </div>
+
+              <div style="margin-top:.75rem">
+                <label for="service">Xidmət</label>
+                <select id="service" name="service" required>
+                  <option value="">Seçin…</option>
+                  <option>Veb sayt</option>
+                  <option>Məhsul dizayn</option>
+                  <option>SEO və marketing</option>
+                </select>
+              </div>
+
+              <div style="margin-top:.75rem">
+                <label for="message">Mesaj</label>
+                <textarea id="message" name="message" required minlength="10" placeholder="Layihəniz haqqında qısa məlumat..."></textarea>
+              </div>
+
+              <div style="margin-top:.75rem;display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap">
+                <div class="form-note small muted">Biz şəxsi məlumatları qoruyuruq — GDPR uyğun.</div>
+                <div style="display:flex;gap:.5rem">
+                  <button type="submit" class="cta">Göndər</button>
+                  <button type="button" id="toDemo" class="small">Demo istə</button>
+                </div>
+              </div>
+
+              <div id="formFeedback" role="status" aria-live="polite" style="margin-top:.5rem"></div>
+            </form>
+          </div>
+
+          <div class="card" aria-hidden="false">
+            <h3 style="margin-top:0">Ofis məlumatları</h3>
+            <p class="muted small">Ünvan: Nümunə küç. 12, Bakı, Azərbaycan</p>
+            <p class="muted small">Telefon: +994 50 000 00 00</p>
+            <p class="muted small">İş saatları: H-C 09:00 — 18:00</p>
+            <p class="muted small">Xəritə: (burada Google Maps iframe və ya link yerləşdirin)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== Pricing (simple) ====== -->
+      <section id="pricing" aria-labelledby="pricing-title">
+        <h2 id="pricing-title" class="section-title">Qiymət planları</h2>
+        <p class="muted">Sadə və şəffaf qiymətlər — layihəyə görə dəyişir.</p>
+        <div class="grid cols-3" style="margin-top:1rem">
+          <div class="card">
+            <h3 style="margin:0">Starter</h3>
+            <p class="muted small">Landing səhifə, 1-2 səhifə, əsas SEO</p>
+            <div style="margin-top:.6rem;font-size:1.1rem;font-weight:700">€499</div>
+            <div style="margin-top:.6rem"><a href="#contact" class="small">Başla →</a></div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0">Business</h3>
+            <p class="muted small">Custom sayt, CMS, analytics</p>
+            <div style="margin-top:.6rem;font-size:1.1rem;font-weight:700">€1999</div>
+            <div style="margin-top:.6rem"><a href="#contact" class="small">Müraciət et →</a></div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0">Enterprise</h3>
+            <p class="muted small">Tam məhsul, mikroservislər, SLA</p>
+            <div style="margin-top:.6rem;font-size:1.1rem;font-weight:700">Xüsusi</div>
+            <div style="margin-top:.6rem"><a href="#contact" class="small">Konsultasiya →</a></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ====== Modal (project details) ====== -->
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal" role="document">
+      <h3 id="modalTitle">Layihə detalları</h3>
+      <p class="muted">Burada layihənin məqsədi, istifadə olunan texnologiyalar və nəticələr qeyd olunur.</p>
+      <ul class="muted small">
+        <li>Tech: React, Node, Postgres</li>
+        <li>Performance: 1.2s First Contentful Paint</li>
+        <li>Conversion uplift: +18%</li>
+      </ul>
+      <div style="display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem">
+        <button id="closeModal" class="small">Bağla</button>
+        <a href="#contact" class="cta">Layihəni müzakirə et</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Footer ====== -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;gap:.6rem;align-items:center">
+            <div class="brand-logo" style="width:48px;height:48px">Y</div>
+            <div>
+              <div style="font-weight:700">Yunus Demo Agency</div>
+              <div class="muted small">Design • Dev • Growth</div>
+            </div>
+          </div>
+          <p class="muted small" style="margin-top:.85rem">© <span id="year"></span> Yunus Demo Agency. Bütün hüquqlar qorunur.</p>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-end;justify-content:flex-end">
+          <div>
+            <div class="muted small">Sosial</div>
+            <div style="display:flex;gap:.5rem;margin-top:.4rem">
+              <a class="small muted" href="#" aria-label="Twitter">Twitter</a>
+              <a class="small muted" href="#" aria-label="GitHub">GitHub</a>
+              <a class="small muted" href="#" aria-label="LinkedIn">LinkedIn</a>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div class="muted small">Qanunlar</div>
+            <div style="margin-top:.4rem"><a href="#" class="small muted">Privacy</a> · <a href="#" class="small muted">Terms</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== Cookie consent (simple) ====== -->
+  <div id="cookie" style="position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:200;display:flex;justify-content:center">
+    <div style="max-width:var(--max-w);background:linear-gradient(180deg,rgba(2,6,23,0.9),rgba(2,6,23,0.95));padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;gap:1rem;align-items:center">
+      <div style="flex:1">
+        <div style="font-weight:600">Cookies istifadə edirik</div>
+        <div class="muted small">Saytı yaxşılaşdırmaq üçün cookie-lər istifadə olunur. Davam etməklə razılaşırsınız.</div>
+      </div>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <button id="acceptCookies" class="cta">Razıyam</button>
+        <button id="declineCookies" class="small">İmtina</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Scripts: Interactivity, lazy-loading, form validation, accessibility ====== -->
+  <script>
+    // Simple utilities and DOM shortcuts
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger && hamburger.addEventListener('click', () => {
+      const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded) {
+        mobileMenu.hidden = false;
+        mobileMenu.classList.add('open');
+      } else {
+        mobileMenu.hidden = true;
+        mobileMenu.classList.remove('open');
+      }
+    });
+
+    // Modal open / close
+    const modal = document.getElementById('modal');
+    $('#openModal') && $('#openModal').addEventListener('click', () => {
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    });
+    $('#closeModal') && $('#closeModal').addEventListener('click', () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    });
+    modal && modal.addEventListener('click', (e) => {
+      if (e.target === modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+    });
+
+    // Cookie consent (store in localStorage)
+    const cookieEl = document.getElementById('cookie');
+    if (localStorage.getItem('cookieConsent') === 'accepted') {
+      cookieEl.style.display = 'none';
+    }
+    $('#acceptCookies') && $('#acceptCookies').addEventListener('click', () => {
+      localStorage.setItem('cookieConsent','accepted');
+      cookieEl.style.display = 'none';
+      // Insert analytics init here if desired (consent granted)
+      // e.g. initAnalytics();
+    });
+    $('#declineCookies') && $('#declineCookies').addEventListener('click', () => {
+      localStorage.setItem('cookieConsent','declined');
+      cookieEl.style.display = 'none';
+    });
+
+    // Simple lazy loading fallback: swap data-src to src for images with .lazy
+    function lazyLoadImages() {
+      const imgs = $$('.lazy');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              if (img.dataset.src) img.src = img.dataset.src;
+              observer.unobserve(img);
+            }
+          });
+        }, {rootMargin: '200px'});
+        imgs.forEach(i => obs.observe(i));
+      } else {
+        // Fallback: load all
+        imgs.forEach(img => { if (img.dataset.src) img.src = img.dataset.src; });
+      }
+    }
+    lazyLoadImages();
+
+    // Contact form client-side validation & demo submission
+    const form = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        feedback.textContent = '';
+        // Basic HTML5 validation check
+        if (!form.checkValidity()) {
+          feedback.textContent = 'Zəhmət olmasa formu tam doldurun.';
+          feedback.style.color = '#ffb86b';
+          return;
+        }
+        // Gather data
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+        // For demo — pretend to send and show success (in production use fetch to your API)
+        feedback.textContent = 'Göndərilir...';
+        feedback.style.color = 'var(--muted)';
+        try {
+          // Example POST:
+          // await fetch('/api/contact', { method: 'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+          await new Promise(r => setTimeout(r, 900)); // simulate network
+          feedback.textContent = 'Təşəkkürlər! Mesajınız göndərildi. Tezliklə əlaqə saxlayacağıq.';
+          feedback.style.color = '#9ff3b8';
+          form.reset();
+        } catch (err) {
+          feedback.textContent = 'Xəta: mesaj göndərilə bilmədi. Sonra yenidən cəhd edin.';
+          feedback.style.color = '#ff6b6b';
+        }
+      });
+    }
+
+    // Keyboard accessibility: close modal with Esc
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('open')) {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden','true');
+        }
+      }
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if (href.length>1) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({behavior:'smooth',block:'start'});
+            // update focus for accessibility
+            setTimeout(()=> target.setAttribute('tabindex','-1') && target.focus(), 600);
+          }
+        }
+      });
+    });
+
+    // Demo "Request demo" button
+    $('#toDemo') && $('#toDemo').addEventListener('click', ()=>{
+      // prefill the form (example)
+      $('#service').value = 'Veb sayt';
+      $('#message').value = 'Demo istəyirəm. Mümkün olan vaxtlar: ...';
+      window.location.hash = '#contact';
+      $('#name') && $('#name').focus();
+    });
+
+    // Analytics placeholder (run only if user accepted cookies)
+    function initAnalytics() {
+      // Insert analytics initialization here (e.g., gtag or other) after consent
+      // Example: console.log('Analytics initialized');
+    }
+    if (localStorage.getItem('cookieConsent') === 'accepted') initAnalytics();
+
+    // Accessibility note: skip-link focus
+    window.addEventListener('hashchange', ()=> {
+      const el = document.getElementById(location.hash.replace('#',''));
+      if (el) el.focus();
+    });
+
+    // Optional: register service worker (uncomment & implement if you host under HTTPS)
+    /*
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').then(()=>console.log('SW registered'));
+    }
+    */
+  </script>
+
+  <!-- ====== Helpful comments for deploying / improving ======
+    - To make contact form work: change <form> to include action="/your-endpoint" method="POST"
+      and on server-side accept and send email or save lead.
+    - Replace placeholder images with real assets; use next-gen formats (webp/avif) and set correct sizes.
+    - Add real analytics after cookie consent (GDPR).
+    - For better performance, move CSS to external file and use critical CSS + preloading.
+    - For larger projects, split into components (React/Vue) and implement SSR for SEO.
+  -->
+
+</body>
+</html>
